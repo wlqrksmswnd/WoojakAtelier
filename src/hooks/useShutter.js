@@ -1,18 +1,26 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { clamp, ease, reducedMotion } from './motion'
+import { clamp, ease, isTouch, reducedMotion } from './motion'
 
 // 장면 하나에서 다음 장면까지의 스크롤 중 12~80%에서 셔터가 올라가고, 나머지는 멈춰서 읽는 시간이다.
 const START = 0.12
 const END = 0.8
-const LAST_REST = 0.4
+// 마지막 장면에서 머무는 길이. 폰은 한 번 쓸면 바로 연락처로 넘어가야 하므로 짧다.
+const LAST_REST = isTouch ? 0.05 : 0.4
+
+// 셔터가 움직이는 전체 길이(장면 단위)와, 장면마다 멈추는 자리
+export const shutterSpan = (sceneCount) => sceneCount - 1 + LAST_REST
+export const sceneStop = (index) => Math.max(0, index - 0.03)
+
+// 폰에서는 주소창이 접히면 innerHeight가 바뀌므로, 늘 일정한 무대 높이를 기준으로 삼는다.
+const stageHeight = (pin) => pin.querySelector('.hold').offsetHeight
 
 // 셔터가 움직이는 스크롤 길이. 연락처가 화면 아래에 나타나기 직전까지다.
 const shutterRange = (pin, contact) =>
-  Math.max(1, contact.getBoundingClientRect().top - pin.getBoundingClientRect().top - innerHeight)
+  Math.max(1, contact.getBoundingClientRect().top - pin.getBoundingClientRect().top - stageHeight(pin))
 
 // 스크롤 위치에 맞춰 셔터를 올리고, 끝에서는 마지막 장면을 뒤로 물린다. 스크롤이 멈추면 계산도 멈춘다.
 export default function useShutter({ pinRef, edgeRef, headerRef, contactRef, sceneCount }) {
-  const span = sceneCount - 1 + LAST_REST
+  const span = shutterSpan(sceneCount)
   const snap = useRef(false)
 
   // 마지막 장면 다음 번호(sceneCount)는 연락처다.
@@ -22,7 +30,7 @@ export default function useShutter({ pinRef, edgeRef, headerRef, contactRef, sce
     let top
     if (index >= sceneCount) top = contact.getBoundingClientRect().top + scrollY
     else if (reducedMotion()) top = pin.querySelectorAll('.scene')[index].offsetTop
-    else top = (shutterRange(pin, contact) * Math.max(0, index - 0.03)) / span
+    else top = (shutterRange(pin, contact) * sceneStop(index)) / span
     // 바로 건너뛸 때는 중간 셔터가 움직이지 않게 한다.
     snap.current = !smooth
     scrollTo({ top, behavior: smooth && !reducedMotion() ? 'smooth' : 'instant' })
@@ -54,13 +62,13 @@ export default function useShutter({ pinRef, edgeRef, headerRef, contactRef, sce
         if (body) body.style.transform = i === k + 1 ? `translate3d(0,${(1 - open) * 14}vh,0)` : ''
       })
       edge.style.visibility = open > 0 && open < 1 ? 'visible' : 'hidden'
-      edge.style.transform = `translate3d(0,${(1 - open) * innerHeight - 17}px,0)`
+      edge.style.transform = `translate3d(0,${(1 - open) * stageHeight(pin) - 17}px,0)`
       header.style.visibility = progress > 0.03 ? 'hidden' : ''
     }
 
     // 연락처는 스크롤을 그대로 따라 올라오므로, 물러나는 장면도 늦추지 않고 같은 박자로 움직인다.
     const cover = () => {
-      const c = clamp(1 - contact.getBoundingClientRect().top / innerHeight)
+      const c = clamp(1 - contact.getBoundingClientRect().top / stageHeight(pin))
       const lastScene = scenes[sceneCount - 1]
       lastScene.style.transform = c ? `scale(${1 - c * 0.1})` : ''
       lastScene.style.opacity = c ? 1 - c * 0.65 : ''

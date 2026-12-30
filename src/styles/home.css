@@ -4,20 +4,28 @@
 @media (hover: hover) { .site-header nav > *:hover { background-size: 100% 2px; } }
 
 /* 셔터: 장면들이 한자리에 겹쳐 있고, 스크롤하면 위 장면이 아래부터 걷힌다. */
-.pin { height: 808vh; } /* 셔터 708vh(장면 하나에 약 138vh) + 연락처가 덮는 100vh */
-.hold { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; background: var(--night); }
-.scene { position: absolute; inset: 0; overflow: hidden; background: var(--ground); color: var(--on-ground); will-change: clip-path; }
+.pin { --step: 138vh; position: relative; height: calc(var(--span) * var(--step) + 2 * var(--tall)); } /* 장면마다 --step, 끝에 연락처가 덮는 길이 */
+.stop { display: none; }
+/* 폰: 세게 쓸어도 한 번에 한 장면씩만 넘어간다. */
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  html { scroll-snap-type: y mandatory; }
+  .pin { --step: calc(var(--tall) * .75); } /* 짧으면 살짝 쓸어도 넘어가지만, 너무 짧으면 길게 쓸 때 두 장면이 넘어간다 */
+  .stop { display: block; position: absolute; top: calc(var(--at) * var(--step)); width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
+  .contact { scroll-snap-align: end; scroll-snap-stop: always; }
+}
+.hold { position: sticky; top: 0; height: var(--tall); overflow: clip; background: var(--night); }
+.scene { position: absolute; inset: 0; container: scene / size; padding-bottom: var(--bar); overflow: hidden; background: var(--ground); color: var(--on-ground); will-change: clip-path; }
 .scene-body { height: 100%; will-change: transform; }
 .shutter-edge { position: absolute; z-index: 9; inset: 0 0 auto; height: 1.1rem; background: var(--ink); visibility: hidden; will-change: transform; }
 .shutter-edge::after { content: ''; position: absolute; left: 50%; top: 100%; width: 5.5rem; height: .8rem; margin-left: -2.75rem; border: .28rem solid var(--ink); border-top: 0; border-radius: 0 0 .5rem .5rem; }
-.curtain { position: fixed; inset: 0; z-index: 30; background: repeating-linear-gradient(var(--night) 0 3.1rem, #38404a 3.1rem 3.3rem); border-bottom: 1.1rem solid var(--ink); }
+.curtain { position: fixed; inset: 0 0 auto; z-index: 30; height: var(--tall); background: repeating-linear-gradient(var(--night) 0 3.1rem, #38404a 3.1rem 3.3rem); border-bottom: 1.1rem solid var(--ink); }
 .curtain.is-open { pointer-events: none; animation: curtain-open 1s .12s cubic-bezier(.76, 0, .2, 1) both; }
 .curtain.is-close { animation: curtain-close .6s cubic-bezier(.6, 0, .2, 1) both; }
 @keyframes curtain-open { to { transform: translateY(-101%); } }
 @keyframes curtain-close { from { transform: translateY(-101%); } }
 
 /* 첫 화면: 왼쪽 제목, 오른쪽 소개 글 카드 */
-.hero { --ground: var(--mist); --on-ground: var(--ink); display: grid; grid-template-columns: auto minmax(0, 36rem); justify-content: space-between; align-content: center; align-items: center; gap: 2rem 5vw; padding: 3.5rem var(--gutter) 1.5rem; }
+.hero { --ground: var(--mist); --on-ground: var(--ink); display: grid; grid-template-columns: auto minmax(0, 36rem); justify-content: space-between; align-content: center; align-items: center; gap: 2rem 5vw; padding: 3.5rem var(--gutter) calc(1.5rem + var(--bar)); }
 .hero h1, .contact h2 { font-size: min(8.2vw, 14.5svh, 7.5rem); margin-left: -.04em; }
 .hero h1 span, .contact h2 span { display: block; white-space: nowrap; }
 /* 회색 종이 두 장 위에 겹친 흰 카드. 연락처는 아래에서 테이프로 붙인 명함으로 바꾼다. */
@@ -88,7 +96,7 @@
 .times-compact .times-row i { height: clamp(.5rem, 1.5svh, .85rem); background: rgb(250 247 242 / .1); }
 
 /* 연락처: 멈춰 있는 마지막 장면 위로 올라와 덮는다. */
-.contact { position: relative; z-index: 10; display: grid; align-items: center; min-height: 100vh; min-height: 100svh; margin-top: -100vh; padding: 5rem var(--gutter); overflow: clip; background: var(--night); color: var(--mist); }
+.contact { position: relative; z-index: 10; display: grid; align-items: center; min-height: var(--tall); margin-top: calc(-1 * var(--tall)); padding: 5rem var(--gutter); overflow: clip; background: var(--night); color: var(--mist); }
 .contact-body { display: grid; grid-template-columns: auto minmax(0, 36rem); justify-content: space-between; align-items: center; gap: 2rem 5vw; }
 .contact-list { font-size: clamp(1.12rem, 1.4vw, 1.4rem); }
 .contact-list strong { white-space: normal; }
@@ -103,6 +111,7 @@
 .jump-button { position: absolute; left: 50%; bottom: 1.8rem; display: grid; place-content: center; width: 3.5rem; height: 3.5rem; margin-left: -1.75rem; border-radius: 50%; background: var(--card, var(--ink)); color: var(--accent, var(--mist)); transition: translate .4s var(--out); }
 .jump-button .icon { width: 1.5rem; height: 1.5rem; }
 .jump-button:focus-visible { outline-color: var(--on-ground, var(--mist)); }
+.jump-button.is-down { bottom: calc(1.8rem + var(--bar)); }
 .jump-button.is-up { background: var(--mist); color: var(--ink); }
 .jump-button.is-up .icon { rotate: -90deg; }
 .jump-button.is-down .icon { rotate: 90deg; animation: nudge 2.2s 1.6s ease-in-out infinite; }
@@ -118,6 +127,7 @@
 }
 
 @media (max-width: 800px) {
+  .site-header { padding-top: .5rem; }
   .hero { grid-template-columns: 1fr; gap: 1.8rem; }
   .hero h1, .contact h2 { font-size: min(13.6vw, 8.4svh); }
   .memo { margin-top: .8rem; padding: .9rem 1.3rem .6rem; font-size: 1.14rem; }
@@ -126,7 +136,7 @@
   .contact-list a { grid-template-columns: 4.6em minmax(0, 1fr) auto; gap: .5rem; }
   .intro p { padding-block: .85rem; }
   .scene-body { display: flex; flex-direction: column; justify-content: center; gap: .9rem; padding: 1rem var(--gutter) 4.2rem; }
-  .jump-button.is-down { bottom: .8rem; width: 2.8rem; height: 2.8rem; margin-left: -1.4rem; }
+  .jump-button.is-down { bottom: calc(.8rem + var(--bar)); width: 2.8rem; height: 2.8rem; margin-left: -1.4rem; }
   .stack .scene-body { gap: 1.1rem; padding-bottom: 4.2rem; }
   .stack h2 { font-size: 13.6vw; }
   .tools { grid-template-columns: 1fr 1fr; }
@@ -143,12 +153,16 @@
   .times-row { grid-template-columns: 2.6rem repeat(8, 1fr); }
   .times-hours { font-size: .75rem; }
 }
-@media (max-width: 800px) and (max-height: 760px) { .card-sketch { display: none; } }
-@media (max-width: 800px) and (max-height: 790px) { .jump-button.is-down { display: none; } .scene-body { padding-bottom: 1rem; } }
+/* 낮은 화면. 주소창이 접히고 펼쳐질 때 바뀌지 않게 창이 아니라 장면의 안쪽 높이로 정한다(첫 화면은 위아래 여백 5rem을 뺀 값). */
+@media (max-width: 800px) {
+  @container scene (max-height: 760px) { .card-sketch { display: none; } }
+  @container scene (max-height: 790px) { .scene:not(.hero) .jump-button { display: none; } .scene .scene-body { padding-bottom: 1rem; } }
+  @container scene (max-height: 710px) { .hero .jump-button { display: none; } }
+}
 
 /* 동작 줄이기: 셔터 없이 장면을 차례로 쌓는다. */
 .is-still .pin, .is-still .hold { height: auto; }
 .is-still .hold { position: static; overflow: visible; }
-.is-still .scene { position: relative; height: 100svh; min-height: 40rem; }
+.is-still .scene { position: relative; height: var(--tall); min-height: 40rem; }
 .is-still .shutter-edge { display: none; }
 .is-still .contact { margin-top: 0; }

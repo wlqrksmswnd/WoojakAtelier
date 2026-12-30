@@ -8,7 +8,7 @@ import TechStack from '../components/TechStack'
 import { PROJECTS } from '../data/projects'
 import { reducedMotion } from '../hooks/motion'
 import useProjectView from '../hooks/useProjectView'
-import useShutter from '../hooks/useShutter'
+import useShutter, { sceneStop, shutterSpan } from '../hooks/useShutter'
 import ProjectDetail from './ProjectDetail'
 import '../styles/home.css'
 
@@ -88,7 +88,9 @@ export default function Home({ projectId }) {
           </nav>
         </header>
 
-        <main className="pin" ref={pinRef}>
+        <main className="pin" ref={pinRef} style={{ '--span': shutterSpan(SCENES) }}>
+          {/* 폰에서 한 번 쓸 때마다 멈추는 자리 */}
+          {Array.from({ length: SCENES }, (_, i) => <i className="stop" key={i} style={{ '--at': sceneStop(i) }} />)}
           <div className="hold">
             <section className="scene hero" style={{ zIndex: SCENES }}>
               <h1>

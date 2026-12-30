@@ -1,7 +1,6 @@
 import { CONTACTS } from '../data/projects'
+import { isTouch } from '../hooks/motion'
 import Icon from './Icon'
-
-const isTouch = matchMedia('(hover: none) and (pointer: coarse)').matches
 
 export default function Contact({ ref, onTop }) {
   return (

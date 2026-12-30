@@ -7,6 +7,10 @@
   --out: cubic-bezier(.16, 1, .3, 1);
   --gutter: clamp(1.25rem, 4vw, 4.5rem);
   --radius: .4rem;
+  /* 폰 화면 높이: 주소창이 접혔을 때(--tall)와 펼쳐졌을 때(--short). 바탕은 tall까지 채우고 내용은 short 안에 둔다. */
+  --tall: 100vh;
+  --short: 100svh;
+  --bar: calc(var(--tall) - var(--short));
 }
 
 /* 프로젝트마다 바탕(ground), 카드(card), 강조(accent) 색이 있다. */
