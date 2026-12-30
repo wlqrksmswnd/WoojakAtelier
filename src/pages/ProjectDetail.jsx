@@ -40,7 +40,9 @@ const BODY = {
         </div>
         <ol className="steps">
           <li>유료 모델을 두뇌로 시작</li>
+          <li className="steps-arrow" aria-hidden="true"><Icon name="arrow" /></li>
           <li className="is-now">지금은 파인 튜닝 준비</li>
+          <li className="steps-arrow" aria-hidden="true"><Icon name="arrow" /></li>
           <li>내 노트북에서 돌아가는 Haru</li>
         </ol>
       </section>
