@@ -1,76 +1,154 @@
-#home-woojak{
-    display: block;
-    width: 20.8rem;
-    justify-content: center;
+.site-header { position: absolute; z-index: 8; inset: 0 0 auto; display: flex; justify-content: flex-end; padding: 1.1rem var(--gutter); font-weight: 600; }
+.site-header nav { display: flex; gap: clamp(1.3rem, 2.4vw, 2.4rem); }
+.site-header nav > * { padding: .4rem 0; font-size: 1.1rem; font-weight: 650; letter-spacing: -.01em; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .4s var(--out); }
+@media (hover: hover) { .site-header nav > *:hover { background-size: 100% 2px; } }
+
+/* 셔터: 장면들이 한자리에 겹쳐 있고, 스크롤하면 위 장면이 아래부터 걷힌다. */
+.pin { height: 808vh; } /* 셔터 708vh(장면 하나에 약 138vh) + 연락처가 덮는 100vh */
+.hold { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; background: var(--night); }
+.scene { position: absolute; inset: 0; overflow: hidden; background: var(--ground); color: var(--on-ground); will-change: clip-path; }
+.scene-body { height: 100%; will-change: transform; }
+.shutter-edge { position: absolute; z-index: 9; inset: 0 0 auto; height: 1.1rem; background: var(--ink); visibility: hidden; will-change: transform; }
+.shutter-edge::after { content: ''; position: absolute; left: 50%; top: 100%; width: 5.5rem; height: .8rem; margin-left: -2.75rem; border: .28rem solid var(--ink); border-top: 0; border-radius: 0 0 .5rem .5rem; }
+.curtain { position: fixed; inset: 0; z-index: 30; background: repeating-linear-gradient(var(--night) 0 3.1rem, #38404a 3.1rem 3.3rem); border-bottom: 1.1rem solid var(--ink); }
+.curtain.is-open { pointer-events: none; animation: curtain-open 1s .12s cubic-bezier(.76, 0, .2, 1) both; }
+.curtain.is-close { animation: curtain-close .6s cubic-bezier(.6, 0, .2, 1) both; }
+@keyframes curtain-open { to { transform: translateY(-101%); } }
+@keyframes curtain-close { from { transform: translateY(-101%); } }
+
+/* 첫 화면: 왼쪽 제목, 오른쪽 소개 글 카드 */
+.hero { --ground: var(--mist); --on-ground: var(--ink); display: grid; grid-template-columns: auto minmax(0, 36rem); justify-content: space-between; align-content: center; align-items: center; gap: 2rem 5vw; padding: 3.5rem var(--gutter) 1.5rem; }
+.hero h1, .contact h2 { font-size: min(8.2vw, 14.5svh, 7.5rem); margin-left: -.04em; }
+.hero h1 span, .contact h2 span { display: block; white-space: nowrap; }
+/* 회색 종이 두 장 위에 겹친 흰 카드. 연락처는 아래에서 테이프로 붙인 명함으로 바꾼다. */
+.memo { position: relative; isolation: isolate; padding: clamp(1.4rem, 2.2vw, 2.4rem) clamp(1.6rem, 2.9vw, 3.2rem); color: #535e6e; font-size: clamp(1.2rem, 1.65vw, 1.8rem); font-weight: 500; line-height: 1.5; letter-spacing: -.02em; }
+.memo::before, .memo::after, .memo > :first-child::before { content: ''; position: absolute; inset: 0; border-radius: .5rem; }
+.memo::before { z-index: -1; background: #fbfcfd; box-shadow: 0 .6rem 1.6rem -.6rem rgb(30 40 60 / .3); }
+.memo::after { z-index: -2; rotate: 2.2deg; background: #c9d0d9; }
+.memo > :first-child::before { z-index: -3; rotate: -2deg; background: #b4bdc9; }
+.intro p { padding-block: clamp(1rem, 2.6svh, 1.7rem); text-wrap: balance; }
+.intro p + p, .contact-list li + li { border-top: 1px solid #dde2e8; }
+.memo strong { color: var(--ink); font-weight: 750; white-space: nowrap; }
+
+/* 기술 스택: 도구판 하나를 칸으로 나눈다. 배경은 첫 화면보다 한 톤 짙은 회색이다. */
+.stack { --ground: #c4cbd4; --on-ground: var(--ink); --card: var(--ink); --accent: #c4cbd4; }
+.stack .scene-body { display: flex; flex-direction: column; justify-content: center; gap: clamp(1.4rem, 4svh, 2.6rem); padding: 0 var(--gutter) 5.5rem; }
+.stack h2 { font-size: min(9vw, 13svh, 6.5rem); }
+.tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; overflow: hidden; border-radius: var(--radius); background: color-mix(in srgb, var(--ground), var(--on-ground) 7%); }
+.tools li { display: flex; align-items: center; gap: 1.2rem; padding: clamp(1.3rem, 4.2svh, 2.7rem) clamp(1rem, 1.9vw, 2.2rem); background: color-mix(in srgb, var(--ground), #fff 40%); transition: background-color .25s; }
+.tools svg { flex: none; width: clamp(2rem, 2.7vw, 2.9rem); aspect-ratio: 1; fill: currentColor; }
+.tools b { font-size: clamp(1.15rem, 1.6vw, 1.65rem); font-weight: 700; line-height: 1.3; letter-spacing: -.015em; }
+@media (hover: hover) { .tools li:hover { background: color-mix(in srgb, var(--ground), #fff 62%); } }
+
+/* 프로젝트 장면 */
+.scene { --shot: min(56vw, 92svh); }
+.scene .shot { position: absolute; right: var(--gutter); top: 12svh; width: var(--shot); cursor: pointer; }
+.scene .project-name { position: absolute; left: calc(var(--gutter) - .04em); top: calc(12svh + var(--shot) * .625 + max(1.4rem, 3.4svh)); font-size: min(9vw, 14svh, 7rem); white-space: nowrap; }
+
+.shot { position: relative; }
+.shot-screen { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--radius); background: #fff; }
+.shot-screen picture img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 0; }
+.shot-screen .shot-haru-face { position: absolute; width: 11.72%; left: 60.94%; top: 79.25%; }
+
+.sticker {
+  position: absolute; top: -1rem; right: 2rem; rotate: 5deg;
+  padding: .5rem 1.6rem; background: #ecbd4b; color: var(--ink); font-size: 1.3rem; font-weight: 750; line-height: 1.5;
+  clip-path: var(--tape-edge);
 }
 
-.home-container{
-    display: flex;
-    box-sizing: border-box;
-    flex-direction: column;
-    /* justify-content: center; */
-    align-items: center;
-    width: 100%;
-    height: fit-content;
-    gap: 20rem;
-    padding: 0px 10rem;
+.sticker.is-done { background: var(--night); color: #f1f3f5; }
+
+.card { position: absolute; left: var(--gutter); top: 12svh; right: calc(var(--gutter) + var(--shot) + 1.25rem); height: calc(var(--shot) * .625); display: flex; flex-direction: column; padding: clamp(1.1rem, 2.6svh, 1.9rem) clamp(1.2rem, 1.9vw, 1.9rem); border-radius: var(--radius); background: var(--card); color: var(--on-card); }
+.card-summary { margin-bottom: .5rem; font-size: clamp(1.3rem, 2vw, 1.95rem); font-weight: 750; line-height: 1.3; letter-spacing: -.025em; text-wrap: balance; }
+.card-sketch { margin: auto 0; }
+.card-sketch p { margin-top: .7rem; font-weight: 600; line-height: 1.45; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.card-role { font-size: clamp(1.12rem, 1.35vw, 1.35rem); font-weight: 700; line-height: 1.35; letter-spacing: -.015em; }
+
+.say { display: flex; align-items: center; gap: .35rem; font-size: clamp(.86rem, 1.06vw, 1.05rem); font-weight: 700; white-space: nowrap; }
+.say span { padding: .3rem .55rem; border: 2px solid var(--accent); border-radius: .3rem; }
+.say .say-voice { background: var(--accent); color: var(--on-accent); border-radius: .8rem .8rem .1rem .8rem; }
+.way { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(var(--accent), var(--accent)) 50% / 100% 3px no-repeat; }
+.way i { width: .95rem; height: .95rem; border-radius: 50%; background: var(--accent); }
+.way img { width: 3.6rem; height: 3.6rem; border-radius: var(--radius); }
+
+/* 형광펜으로 칠한 시간표 */
+.times { display: grid; gap: .45rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.times-row { display: grid; grid-template-columns: 4rem repeat(8, 1fr); align-items: center; }
+.times-row i { height: clamp(1.6rem, 4svh, 2.6rem); font-style: normal; background: rgb(58 53 48 / .07); }
+.times-row .is-start { border-radius: .7rem 0 0 .35rem; }
+.times-row .is-end { border-radius: 0 .35rem .7rem 0; }
+.times-row .is-start.is-end { border-radius: .7rem .35rem; }
+.times-sum { margin-top: .7rem; }
+.times-sum i { display: grid; place-content: center; background: color-mix(in srgb, #ffe14d calc(var(--n) * 100%), #fffdf8); }
+.times-hours { font-size: .9rem; text-align: center; }
+.times-compact { gap: .22rem; }
+.times-compact .times-row { grid-template-columns: repeat(8, 1fr); }
+.times-compact .times-name { display: none; }
+.times-compact .times-row i { height: clamp(.5rem, 1.5svh, .85rem); background: rgb(250 247 242 / .1); }
+
+/* 연락처: 멈춰 있는 마지막 장면 위로 올라와 덮는다. */
+.contact { position: relative; z-index: 10; display: grid; align-items: center; min-height: 100vh; min-height: 100svh; margin-top: -100vh; padding: 5rem var(--gutter); overflow: clip; background: var(--night); color: var(--mist); }
+.contact-body { display: grid; grid-template-columns: auto minmax(0, 36rem); justify-content: space-between; align-items: center; gap: 2rem 5vw; }
+.contact-list { font-size: clamp(1.12rem, 1.4vw, 1.4rem); }
+.contact-list strong { white-space: normal; }
+/* 벽에 마스킹 테이프로 붙인 명함 */
+.contact-list::after { inset: -1.1rem auto auto 50%; z-index: 1; width: 8.5rem; height: 2.2rem; margin-left: -4.25rem; border-radius: 0; rotate: -2.5deg; background: #bcc5cf; clip-path: var(--tape-edge); }
+.contact-list > :first-child::before { content: none; }
+.contact-list a { display: grid; grid-template-columns: 5em minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding-block: clamp(.9rem, 2.3svh, 1.5rem); text-decoration: none; }
+.contact-list .icon { max-width: none; color: #66717f; transition: translate .4s var(--out); }
+.contact-list a:focus-visible { color: var(--ink); }
+@media (hover: hover) { .contact-list a:hover .icon { color: var(--ink); translate: .3rem 0; } }
+/* 장면마다 있는 아래 화살표와 연락처의 위 화살표. 새 색을 만들지 않고 그 장면의 카드 색과 강조색을 쓴다. */
+.jump-button { position: absolute; left: 50%; bottom: 1.8rem; display: grid; place-content: center; width: 3.5rem; height: 3.5rem; margin-left: -1.75rem; border-radius: 50%; background: var(--card, var(--ink)); color: var(--accent, var(--mist)); transition: translate .4s var(--out); }
+.jump-button .icon { width: 1.5rem; height: 1.5rem; }
+.jump-button:focus-visible { outline-color: var(--on-ground, var(--mist)); }
+.jump-button.is-up { background: var(--mist); color: var(--ink); }
+.jump-button.is-up .icon { rotate: -90deg; }
+.jump-button.is-down .icon { rotate: 90deg; animation: nudge 2.2s 1.6s ease-in-out infinite; }
+@keyframes nudge { 0%, 60%, 100% { translate: 0; } 30% { translate: 0 .35rem; } }
+@media (hover: hover) { .jump-button.is-up:hover { translate: 0 -.35rem; } .jump-button.is-down:hover { translate: 0 .35rem; } }
+
+@media (min-width: 801px) and (max-height: 760px) {
+  .card { font-size: 1rem; }
+  .card-summary { font-size: 1.4rem; }
+  .card-sketch p { margin-top: .4rem; }
+  .card .button { padding: .5rem 1rem; }
+  .sticker { font-size: 1.1rem; }
 }
 
-.home-intro_container{
-    display: flex;
-    box-sizing: border-box;
-    flex-direction: column;
-    box-sizing: border-box;
-    width: fit-content;
-    height: fit-content;
-    align-items: center;
-    gap: 3rem;
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; gap: 1.8rem; }
+  .hero h1, .contact h2 { font-size: min(13.6vw, 8.4svh); }
+  .memo { margin-top: .8rem; padding: .9rem 1.3rem .6rem; font-size: 1.14rem; }
+  .contact-body { grid-template-columns: 1fr; }
+  .contact-list { font-size: clamp(.85rem, 4vw, 1.1rem); }
+  .contact-list a { grid-template-columns: 4.6em minmax(0, 1fr) auto; gap: .5rem; }
+  .intro p { padding-block: .85rem; }
+  .scene-body { display: flex; flex-direction: column; justify-content: center; gap: .9rem; padding: 1rem var(--gutter) 4.2rem; }
+  .jump-button.is-down { bottom: .8rem; width: 2.8rem; height: 2.8rem; margin-left: -1.4rem; }
+  .stack .scene-body { gap: 1.1rem; padding-bottom: 4.2rem; }
+  .stack h2 { font-size: 13.6vw; }
+  .tools { grid-template-columns: 1fr 1fr; }
+  .tools li { gap: .65rem; padding: 1.25rem .8rem; }
+  .tools svg { width: 1.7rem; }
+  .tools b { font-size: clamp(.85rem, 4vw, 1.05rem); white-space: nowrap; }
+  .scene .project-name, .scene .shot, .card { position: static; width: auto; }
+  .scene .shot { position: relative; inset: auto; order: 1; }
+  .scene .project-name { font-size: 15vw; }
+  .card { order: 2; height: auto; gap: .9rem; padding: 1.1rem; }
+  .card-summary { margin-bottom: 0; font-size: 1.25rem; }
+  .say { flex-wrap: wrap; font-size: 1rem; }
+  .sticker { top: -.8rem; right: 1rem; font-size: 1.05rem; padding-inline: 1.2rem; }
+  .times-row { grid-template-columns: 2.6rem repeat(8, 1fr); }
+  .times-hours { font-size: .75rem; }
 }
+@media (max-width: 800px) and (max-height: 760px) { .card-sketch { display: none; } }
+@media (max-width: 800px) and (max-height: 790px) { .jump-button.is-down { display: none; } .scene-body { padding-bottom: 1rem; } }
 
-.home-intro_text_container{
-    display: flex;
-    box-sizing: border-box;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5rem;
-}
-
-#home-intro_text_title{
-    font-size: 4rem;
-    font-weight: bold;
-}
-
-#home-intro_text{
-    font-size: 3rem;
-    font-weight: medium;
-    text-align: center;
-    
-}
-
-.home-tech_stack_container{
-    display: flex;
-    box-sizing: border-box;
-    height: fit-content;
-    flex-direction: column;
-    gap: 6rem;
-    align-items: center;
-}
-
-#home-tech_stack_title{
-    font-size: 3.8rem;
-    font-weight: bold;
-    width: fit-content;
-    text-align: center;
-}
-
-
-.home-stack_container{
-    display: flex;
-    box-sizing: border-box;
-    max-width: 100rem;
-    gap: 4rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin: 0 auto;
-}
+/* 동작 줄이기: 셔터 없이 장면을 차례로 쌓는다. */
+.is-still .pin, .is-still .hold { height: auto; }
+.is-still .hold { position: static; overflow: visible; }
+.is-still .scene { position: relative; height: 100svh; min-height: 40rem; }
+.is-still .shutter-edge { display: none; }
+.is-still .contact { margin-top: 0; }

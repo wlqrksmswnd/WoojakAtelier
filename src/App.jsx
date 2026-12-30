@@ -1,23 +1,12 @@
-import { use, useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom';
-// import './App.css'
-import Header from './components/Header'
-import Router from './router.jsx'
-import Footer from './components/Footer.jsx'
-function App() {
-  const [count, setCount] = useState(0)
-  const location = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location]);
+import { useLocation, useMatch } from 'react-router-dom'
+import { PROJECTS } from './data/projects'
+import Home from './pages/Home'
+import NotFound from './pages/NotFound'
 
-  return (
-    <>
-      <Header/>
-      <Router/>
-      <Footer/>
-    </>
-  )
+// 상세페이지는 메인 위에 겹쳐 열린다. 그래서 두 주소가 같은 Home을 쓴다.
+export default function App() {
+  const { pathname } = useLocation()
+  const id = useMatch('/projects/:id')?.params.id ?? null
+  const known = pathname === '/' || PROJECTS.some((p) => p.id === id)
+  return known ? <Home projectId={id} /> : <NotFound />
 }
-
-export default App

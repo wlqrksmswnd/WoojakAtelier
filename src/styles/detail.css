@@ -1,0 +1,95 @@
+.detail { position: fixed; inset: 0; z-index: 20; overflow-y: auto; overscroll-behavior: contain; background: var(--ground); color: var(--on-ground); }
+/* 가로로 꽉 찬 바라서 내용이 버튼과 겹치지 않고 아래로 지나간다. */
+.detail-bar { position: sticky; top: 0; z-index: 3; padding: .55rem var(--gutter); background: var(--ground); }
+.detail-back { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem 0; font-weight: 700; }
+.detail-back .icon { rotate: 180deg; transition: translate .4s var(--out); }
+@media (hover: hover) { .detail-back:hover .icon { translate: -.25rem 0; } }
+
+.detail-top { --shot: min(62vw, 104svh); display: grid; grid-template-columns: minmax(0, 1fr) var(--shot); gap: max(1.4rem, 3.4svh) 1.25rem; padding: .7rem var(--gutter) 5rem; }
+.detail-top .shot { order: 1; }
+.detail-top .project-name { order: 2; grid-column: 1 / -1; width: fit-content; white-space: nowrap; font-size: min(11vw, 16svh, 8rem); }
+.facts { display: flex; flex-direction: column; padding: clamp(1.2rem, 2vw, 2rem); border-radius: var(--radius); background: var(--card); color: var(--on-card); }
+.facts dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.1rem; margin-block: auto 1.4rem; font-size: 1.12rem; line-height: 1.45; }
+.facts dt { font-weight: 750; }
+.facts .button { align-self: flex-start; }
+
+.section { padding: clamp(4rem, 11svh, 7rem) var(--gutter); }
+.section-follow { padding-top: 0; }
+.section h3 { font-size: clamp(1.9rem, 3.4vw, 3.1rem); line-height: 1.15; }
+.section-lead { max-width: 40rem; margin-top: .8rem; font-size: 1.1rem; }
+
+.why { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem 5vw; background: var(--card); color: var(--on-card); font-size: 1.1rem; }
+.why-quote { margin-bottom: 1.4rem; font-size: clamp(1.35rem, 2.3vw, 2.1rem); font-weight: 700; line-height: 1.42; letter-spacing: -.025em; text-wrap: balance; }
+.why p { max-width: 44rem; }
+.why-body { white-space: pre-line; } /* 글 안의 \n에서 줄을 바꾼다 */
+
+.board { margin-top: 2.2rem; padding: clamp(1.3rem, 3vw, 3rem); border-radius: var(--radius); background: var(--card); color: var(--on-card); }
+.board-paper { background: #fffdf8; color: #3a3530; }
+
+.lane { display: grid; grid-template-columns: auto 1fr; gap: 1.6rem; }
+.lane-voice { align-self: center; padding: .7rem 1.1rem; border-radius: .9rem .9rem .15rem .9rem; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.lane ol { border-left: 3px solid var(--accent); }
+.lane li { position: relative; display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: baseline; padding: 1.1rem 0 1.1rem 1.6rem; }
+.lane li::before { content: ''; position: absolute; left: -.62rem; top: 1.65rem; width: 1.05rem; height: 1.05rem; border: 3px solid var(--accent); border-radius: 50%; background: var(--card); }
+.lane li b { font-size: 1.35rem; }
+
+.graph { width: 100%; height: auto; }
+.graph line { stroke: var(--accent); stroke-width: 2; opacity: .28; }
+.graph line.is-on { stroke-width: 5; opacity: 1; }
+.graph circle { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+.graph circle.is-on { fill: var(--accent); }
+.graph text { fill: var(--on-card); font-size: 19px; font-weight: 700; text-anchor: middle; }
+
+.plan { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 2.5rem 5vw; background: var(--night); color: var(--mist); }
+.plan p { max-width: 34rem; margin-top: 1.1rem; font-size: 1.1rem; }
+.laptop { position: relative; display: grid; align-content: center; gap: .6rem; min-height: 13rem; margin: 0 1.3rem .6rem; padding: 1.3rem; border: 3px solid #e6fbf1; border-radius: .7rem .7rem .15rem .15rem; }
+.laptop::after { content: ''; position: absolute; left: -1.3rem; right: -1.3rem; top: 100%; height: .6rem; border-radius: 0 0 .5rem .5rem; background: #e6fbf1; }
+.laptop span { width: fit-content; padding: .5rem .9rem; border-radius: .9rem .9rem .9rem .15rem; background: #e6fbf1; color: #0a3a31; font-weight: 650; line-height: 1.45; }
+.laptop .is-me { justify-self: end; border-radius: .9rem .9rem .15rem .9rem; background: #6fe8cb; }
+.steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 1rem; padding: 1.2rem; border-radius: var(--radius); background: #333c48; font-weight: 600; text-align: center; }
+.steps li { padding: .8rem 1rem; }
+.steps .is-now { border-radius: .3rem; background: var(--mist); color: var(--ink); }
+
+.duties { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.2rem; }
+.duties li { padding: 1.7rem; border-radius: var(--radius); background: var(--card); color: var(--on-card); }
+.duties .icon { width: 2rem; height: 2rem; margin-bottom: 1.6rem; color: var(--accent); stroke-width: 1.9; }
+.duties b { font-size: 1.35rem; line-height: 1.35; letter-spacing: -.02em; }
+.duties p { margin-top: .5rem; }
+
+.cares { display: grid; grid-template-columns: 1.1fr 1.5fr 1.1fr; gap: 1rem; margin-top: 2.2rem; }
+.cares > div { display: flex; flex-direction: column; justify-content: space-between; gap: 1.6rem; min-height: 12rem; padding: 1.6rem; border-radius: var(--radius); background: #fffdf8; }
+.cares b { font-size: 1.3rem; line-height: 1.35; letter-spacing: -.02em; }
+.cares-link { align-self: flex-start; padding: .6rem 1rem; border-radius: .9rem .9rem .9rem .15rem; background: #ffe14d; font-weight: 700; }
+.night { display: grid; grid-template-columns: repeat(8, 1fr); gap: .4rem 0; font-size: .9rem; font-weight: 650; text-align: center; }
+.night i { grid-area: 1 / 4 / 2 / 9; height: 2rem; border-radius: .7rem .35rem; background: #c6b0ff; }
+.night span { grid-row: 2; }
+.missing { line-height: 1.4; }
+.missing strong { display: block; font-size: 1.9rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
+
+
+/* 전환: 화면, 이름, 카드는 제자리에서 이어지고 나머지만 그 위로 나타난다. */
+::view-transition-group(shot), ::view-transition-group(name), ::view-transition-group(card) { animation-duration: .6s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+::view-transition-old(shot), ::view-transition-new(shot), ::view-transition-old(name), ::view-transition-new(name) { width: 100%; height: 100%; animation: none; mix-blend-mode: normal; }
+::view-transition-old(shot), ::view-transition-old(name) { opacity: 0; }
+::view-transition-group(card) { overflow: clip; border-radius: .4rem; background: var(--card-morph); }
+::view-transition-old(card), ::view-transition-new(card) { width: auto; height: auto; mix-blend-mode: normal; }
+::view-transition-old(card) { animation: vt-out .14s linear both; }
+::view-transition-new(card) { animation: vt-in .28s .2s ease-out both; }
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: vt-in .45s .08s ease-out both; mix-blend-mode: normal; }
+@keyframes vt-in { from { opacity: 0; } }
+@keyframes vt-out { to { opacity: 0; } }
+
+@media (max-width: 800px) {
+  .detail-top { display: flex; flex-direction: column; gap: .9rem; padding-bottom: 3rem; }
+  .detail-top .project-name { order: 0; font-size: 17vw; }
+  .facts { order: 2; }
+  .facts dl { margin-top: 1rem; font-size: 1.05rem; }
+  .why, .plan, .cares, .duties, .steps, .lane, .lane li { grid-template-columns: 1fr; }
+  .steps { gap: .3rem; }
+  .cares > div { min-height: 0; }
+  .lane-voice { justify-self: start; }
+  .lane ol { margin-left: .6rem; }
+  .lane li { gap: .2rem; }
+  .graph text { font-size: 30px; }
+}
