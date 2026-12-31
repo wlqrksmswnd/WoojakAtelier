@@ -159,6 +159,7 @@
   .card { order: 2; height: auto; gap: .9rem; padding: 1.1rem; }
   .card-summary { margin-bottom: 0; font-size: 1.25rem; }
   .say { font-size: 1rem; }
+  .shot-screen .shot-haru-face { left: 42%; top: 66%; }
   .sticker { top: -.8rem; right: 1rem; font-size: 1.05rem; padding-inline: 1.2rem; }
   .times-row { grid-template-columns: 2.6rem repeat(8, 1fr); }
   .times-hours { font-size: .75rem; }
