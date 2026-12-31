@@ -88,7 +88,8 @@
   .facts { order: 2; }
   .facts dl { margin-top: 1rem; font-size: 1.05rem; }
   .why, .plan, .cares, .duties, .steps, .lane, .lane li { grid-template-columns: 1fr; }
-  .steps { gap: .3rem; }
+  .steps { gap: .7rem; padding-block: 1.6rem; }
+  .steps li:not(.is-now) { padding-block: 0; line-height: 1.2; } /* 화살표에서 글자까지와 흰 상자까지의 간격을 같게 한다 */
   .steps-arrow .icon { rotate: 90deg; }
   .cares > div { min-height: 0; }
   .lane-voice { justify-self: start; }
