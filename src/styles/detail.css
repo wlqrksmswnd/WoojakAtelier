@@ -5,7 +5,7 @@
 .detail-back .icon { rotate: 180deg; transition: translate .4s var(--out); }
 @media (hover: hover) { .detail-back:hover .icon { translate: -.25rem 0; } }
 
-.detail-top { --shot: min(62vw, 104svh); display: grid; grid-template-columns: minmax(0, 1fr) var(--shot); gap: max(1.4rem, 3.4svh) 1.25rem; padding: .7rem var(--gutter) 5rem; }
+.detail-top { --shot: min(62vw, 104svh); display: grid; grid-template-columns: minmax(0, 1fr) var(--shot); gap: max(1.4rem, 3.4svh) 1.25rem; padding: 1.7rem var(--gutter) 5rem; } /* 위 여백은 화면 위로 튀어나온 스티커가 바에 가리지 않을 만큼 */
 .detail-top .shot { order: 1; }
 .detail-top .project-name { order: 2; grid-column: 1 / -1; width: fit-content; white-space: nowrap; font-size: min(11vw, 16svh, 8rem); }
 .facts { display: flex; flex-direction: column; padding: clamp(1.2rem, 2vw, 2rem); border-radius: var(--radius); background: var(--card); color: var(--on-card); }
@@ -27,7 +27,7 @@
 .board-paper { background: #fffdf8; color: #3a3530; }
 
 .lane { display: grid; grid-template-columns: auto 1fr; gap: 1.6rem; }
-.lane-voice { align-self: center; padding: .7rem 1.1rem; border-radius: .9rem .9rem .15rem .9rem; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.lane-voice { align-self: center; max-width: 12.5rem; padding: .7rem 1.1rem; border-radius: .9rem .9rem .15rem .9rem; background: var(--accent); color: var(--on-accent); font-weight: 700; }
 .lane ol { border-left: 3px solid var(--accent); }
 .lane li { position: relative; display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: baseline; padding: 1.1rem 0 1.1rem 1.6rem; }
 .lane li::before { content: ''; position: absolute; left: -.62rem; top: 1.65rem; width: 1.05rem; height: 1.05rem; border: 3px solid var(--accent); border-radius: 50%; background: var(--card); }
@@ -83,7 +83,7 @@
 @keyframes vt-out { to { opacity: 0; } }
 
 @media (max-width: 800px) {
-  .detail-top { display: flex; flex-direction: column; gap: .9rem; padding-bottom: 3rem; }
+  .detail-top { display: flex; flex-direction: column; gap: .9rem; padding-block: .7rem 3rem; }
   .detail-top .project-name { order: 0; font-size: 17vw; }
   .facts { order: 2; }
   .facts dl { margin-top: 1rem; font-size: 1.05rem; }

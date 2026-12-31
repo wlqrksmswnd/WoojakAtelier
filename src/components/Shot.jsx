@@ -1,7 +1,7 @@
 import { asset } from '../data/asset'
 
 const IMAGES = {
-  haru: { src: asset('shots/haru-bg.webp'), alt: '창 두 개를 나란히 놓은 Haru 화면' },
+  haru: { src: asset('shots/haru-bg.webp'), alt: '코드는 큰 모니터에, 크롬은 노트북에 놓은 Haru 화면' },
   'path-mix': { src: asset('shots/pathmix.webp'), alt: '아이유 Blueming에서 악뮤 Love Lee까지 40분을 고른 Path Mix 화면' },
   scheduler: { src: asset('shots/scheduler.webp'), small: asset('shots/scheduler-small.webp'), alt: '되는 시간 순위와 날짜별로 겹친 정도를 보여주는 스케줄러 화면' },
 }

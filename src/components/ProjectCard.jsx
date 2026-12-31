@@ -5,8 +5,9 @@ import TimeTable from './TimeTable'
 const SKETCH = {
   haru: (
     <>
+      <div className="say"><span className="say-voice">플레이리스트 만드는 프로젝트 열어줘</span></div>
       <div className="say">
-        <span className="say-voice">3000번 포트 꺼줘</span><Icon name="arrow" />
+        <Icon name="arrow" />
         <span>규칙</span><Icon name="arrow" />
         <span>배운 표현</span><Icon name="arrow" />
         <span>AI</span>
